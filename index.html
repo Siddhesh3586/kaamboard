@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KaamBoard — Kanban To-Do Board | Kaam dikhe, kaam bane</title>
+<meta name="description" content="KaamBoard is a premium mobile-first kanban to-do board: drag tasks between To Do, Doing and Done, set priority and due dates, search, filter and watch your progress. Saved privately in your browser.">
+<meta property="og:title" content="KaamBoard — Kanban To-Do Board">
+<meta property="og:description" content="Kaam dikhe, kaam bane. Drag-drop kanban board with priorities, due dates, search and progress stats.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4ecdd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1a16'/%3E%3Crect x='10' y='12' width='12' height='40' rx='4' fill='%23e0a458'/%3E%3Crect x='26' y='12' width='12' height='28' rx='4' fill='%23d95d39'/%3E%3Crect x='42' y='12' width='12' height='18' rx='4' fill='%237d8c5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="KaamBoard home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Kaam<strong>Board</strong></span>
+  </a>
+  <span class="top-note">Saved in your browser · no account</span>
+  <button class="btn btn-dark" id="addTopBtn" type="button">+ Naya kaam</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow reveal">Kanban to-do board</p>
+    <h1 class="reveal">Kaam dikhe,<br><em>kaam bane.</em></h1>
+    <p class="lede reveal">Teen column, saaf nazar. Card ko drag karo ya arrow dabao — <strong>To&nbsp;Do → Doing → Done</strong>. Priority, due date aur progress, sab ek board par.</p>
+
+    <div class="stats reveal" aria-label="Board summary">
+      <div class="stat"><b id="statTotal">0</b><span>total kaam</span></div>
+      <div class="stat"><b id="statDoing">0</b><span>chal raha hai</span></div>
+      <div class="stat"><b id="statDone">0</b><span>done</span></div>
+      <div class="stat stat-alert"><b id="statOverdue">0</b><span>overdue</span></div>
+      <div class="progress-card">
+        <div class="progress-head"><span>Aaj ki progress</span><strong id="progressPct">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressLine">Pehla card add karo, shuruaat yahi se hoti hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar reveal" aria-label="Search and filter tasks">
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Kaam dhundo…  ( / )" autocomplete="off" aria-label="Search tasks">
+    </label>
+    <label class="select-wrap">
+      <span class="sr-only">Filter by priority</span>
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="all">Saari priority</option>
+        <option value="high">🔴 High</option>
+        <option value="medium">🟠 Medium</option>
+        <option value="low">🟢 Low</option>
+      </select>
+    </label>
+    <label class="select-wrap">
+      <span class="sr-only">Filter by tag</span>
+      <select id="tagFilter" aria-label="Filter by tag">
+        <option value="all">Saare tags</option>
+      </select>
+    </label>
+    <button class="btn btn-ghost" id="clearDoneBtn" type="button">Done saaf karo</button>
+  </section>
+
+  <p class="sample-note reveal" id="sampleNote" hidden>
+    Yeh kuch <strong>sample cards</strong> hain taaki board samajh aaye.
+    <button type="button" id="clearSampleBtn">Sample hatao, apna board banao →</button>
+  </p>
+
+  <section class="board" id="board" aria-label="Kanban board">
+    <div class="column col-todo reveal" data-col="todo">
+      <header class="col-head">
+        <span class="col-dot" aria-hidden="true"></span>
+        <h2>To Do</h2><span class="col-count" data-count="todo">0</span>
+        <button class="col-add" type="button" data-add="todo" aria-label="Add task to To Do">+</button>
+      </header>
+      <p class="col-sub">Karne wala hai</p>
+      <div class="cards" data-cards="todo"></div>
+    </div>
+
+    <div class="column col-doing reveal" data-col="doing">
+      <header class="col-head">
+        <span class="col-dot" aria-hidden="true"></span>
+        <h2>Doing</h2><span class="col-count" data-count="doing">0</span>
+        <button class="col-add" type="button" data-add="doing" aria-label="Add task to Doing">+</button>
+      </header>
+      <p class="col-sub">Abhi chal raha hai</p>
+      <div class="cards" data-cards="doing"></div>
+    </div>
+
+    <div class="column col-done reveal" data-col="done">
+      <header class="col-head">
+        <span class="col-dot" aria-hidden="true"></span>
+        <h2>Done</h2><span class="col-count" data-count="done">0</span>
+        <button class="col-add" type="button" data-add="done" aria-label="Add task to Done">+</button>
+      </header>
+      <p class="col-sub">Ho gaya, shabash ✓</p>
+      <div class="cards" data-cards="done"></div>
+    </div>
+  </section>
+
+  <section class="how reveal" aria-label="How KaamBoard works">
+    <article><span>01</span><h3>Card banao</h3><p>Title, priority, tag aur due date. Bas 10 second.</p></article>
+    <article><span>02</span><h3>Aage badhao</h3><p>Desktop par drag karo, phone par ← → arrow dabao.</p></article>
+    <article><span>03</span><h3>Done ka maza</h3><p>Progress bar badhta dikhega. Sab tumhare browser me save.</p></article>
+  </section>
+
+  <footer>
+    <p>KaamBoard · Tasks sirf is browser ke localStorage me rehte hain — koi server, koi account nahi.</p>
+    <p class="keys">Shortcuts: <kbd>N</kbd> naya kaam · <kbd>/</kbd> search · <kbd>Esc</kbd> band karo</p>
+  </footer>
+</main>
+
+<button class="fab" id="fabBtn" type="button" aria-label="Add a new task">+</button>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Naya kaam</h2>
+      <button class="icon-btn" id="closeSheetBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="taskForm" novalidate>
+      <label class="field">
+        <span>Kaam kya hai? *</span>
+        <input id="fTitle" type="text" maxlength="90" placeholder="e.g. Portfolio me naya project add karna" autocomplete="off">
+        <small class="error" id="titleError" hidden>Title likho bhai, khaali card ka kya fayda?</small>
+      </label>
+      <label class="field">
+        <span>Notes <em>(optional)</em></span>
+        <textarea id="fNotes" rows="2" maxlength="240" placeholder="Chhoti si detail…"></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Priority</span>
+          <select id="fPriority">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟠 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Tag</span>
+          <select id="fTag">
+            <option>Personal</option><option>Work</option><option>Study</option>
+            <option>Health</option><option>Money</option><option>Home</option><option>Fun</option>
+          </select>
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span>Due date</span>
+          <input id="fDue" type="date">
+        </label>
+        <label class="field">
+          <span>Column</span>
+          <select id="fCol">
+            <option value="todo">To Do</option>
+            <option value="doing">Doing</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost danger" id="deleteTaskBtn" type="button" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="cancelSheetBtn" type="button">Cancel</button>
+        <button class="btn btn-dark" type="submit" id="saveTaskBtn">Board par lagao</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
