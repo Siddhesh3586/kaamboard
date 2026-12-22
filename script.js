@@ -18,7 +18,7 @@ function todayStr(offset){
 var state=load();
 function seed(){
   return {sample:true,tasks:[
-    {id:uid(),title:"Portfolio me KaamBoard add karna",notes:"Live link + code link dono check karna",priority:"high",tag:"Work",due:todayStr(0),col:"doing"},
+    {id:uid(),title:"Portfolio me TaskBoard add karna",notes:"Live link + code link dono check karna",priority:"high",tag:"Work",due:todayStr(0),col:"doing"},
     {id:uid(),title:"Subah 30 min walk",notes:"Phone ghar par, sirf walk",priority:"medium",tag:"Health",due:todayStr(1),col:"todo"},
     {id:uid(),title:"JavaScript array methods revise",notes:"map, filter, reduce — examples ke saath",priority:"high",tag:"Study",due:todayStr(2),col:"todo"},
     {id:uid(),title:"Monthly kharcha list banana",notes:"",priority:"medium",tag:"Money",due:todayStr(4),col:"todo"},

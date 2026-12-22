@@ -1,4 +1,4 @@
-# KaamBoard — Kanban To-Do Board
+# TaskBoard — Kanban To-Do Board
 
 **Kaam dikhe, kaam bane.** A premium, mobile-first kanban to-do board built with plain HTML, CSS and vanilla JavaScript.
 
