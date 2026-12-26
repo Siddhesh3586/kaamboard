@@ -190,3 +190,178 @@ kbd{background:var(--card);border:1px solid var(--line);border-bottom-width:3px;
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
+
+/* ============================================================
+   UNIQUE IDENTITY — "Workshop Job Board" (uniqueness pass)
+   Dark charcoal pegboard, safety-orange, off-white work-order
+   cards with punched hole + perforated tear edge, condensed
+   uppercase stencil labels, columns as riveted metal racks.
+   Override layer only: features/IDs/classes untouched.
+   ============================================================ */
+:root{--terra:#f26419;--terra-dark:#ff8a3d;--mustard:#ffb020;
+  --cond:"Arial Narrow","HelveticaNeue-CondensedBold","Roboto Condensed",Impact,system-ui,sans-serif}
+body{background-color:#1c1e20;color:#ece7db;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 340px),
+    radial-gradient(circle,#343a40 1.6px,transparent 1.8px);
+  background-size:auto,24px 24px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+::selection{background:#f26419;color:#1c1206}
+.grain,.glow{display:none}
+:focus-visible{outline:3px solid #f26419;outline-offset:2px}
+
+/* --- top steel bar --- */
+.topbar{background:#151719;backdrop-filter:none;border-bottom:3px solid #f26419}
+.brand{color:#ece7db;font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.brand strong{color:#f26419}
+.brand-mark{background:#26292c;border:1px solid #3d4349;border-radius:3px}
+.brand-mark i{border-radius:0}
+.brand-mark i:nth-child(1){background:#f26419}
+.brand-mark i:nth-child(2){background:#ece7db}
+.brand-mark i:nth-child(3){background:#7d8c5c}
+.top-note{color:#9aa0a6;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+
+/* --- square industrial buttons --- */
+.btn{border-radius:3px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.09em;font-size:15px}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:#f26419;color:#201304;box-shadow:0 6px 0 #9a3d00}
+.btn-dark:hover{background:#ff7a29;transform:translateY(-1px);box-shadow:0 7px 0 #9a3d00}
+.btn-dark::after{display:none}
+.btn-ghost{border-color:#4a5056;color:#ece7db}
+.btn-ghost:hover{background:#2c3034;transform:translateY(-1px)}
+.sheet .btn-ghost{color:#23211d;border-color:#cfc6ae}
+.sheet .btn-ghost:hover{background:#fff}
+.sheet .btn-ghost.danger{color:var(--red);border-color:#e0b3aa}
+
+/* --- hero: stencil tag + condensed poster headline --- */
+.eyebrow{display:inline-block;background:#f26419;color:#201304;padding:5px 11px;
+  font-family:var(--cond);letter-spacing:.2em}
+h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.012em;
+  font-size:clamp(52px,10.5vw,96px);line-height:.94}
+h1 em{font-style:normal;color:#f26419}
+.lede{color:#c4c9ce}.lede strong{color:#fff}
+.reveal{transform:translateX(-26px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{transform:none}
+
+/* --- stat plates + hazard-striped progress --- */
+.stat{position:relative;background:#26292c;border:1px solid #3d4349;border-top:4px solid #454c53;
+  border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.stat:hover{transform:translateY(-3px)}
+.stat b{font-family:var(--cond);font-weight:800;font-size:40px}
+.stat span{color:#9aa0a6;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.stat-alert{border-top-color:#c0392b}.stat-alert b{color:#ff6a5c}
+.progress-card{position:relative;overflow:hidden;background:#111315;border:1px solid #3d4349;
+  border-radius:4px;padding-top:28px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.progress-card::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
+  background:repeating-linear-gradient(45deg,#f26419 0 11px,#17191b 11px 22px)}
+.progress-head{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em}
+.progress-head strong{font-family:var(--cond);font-weight:800;color:#f26419}
+.progress-track{background:#33383d;border-radius:2px}
+.progress-fill{background:#f26419;border-radius:2px}
+.progress-fill::after{display:none}
+.progress-card p{color:#a7adb3}
+
+/* --- toolbar plates --- */
+.search{background:#26292c;border:1px solid #3d4349;border-radius:3px}
+.search:focus-within{border-color:#f26419;box-shadow:0 0 0 3px rgba(242,100,25,.28)}
+.search span{color:#f26419}
+.search input{color:#ece7db}
+.search input::placeholder{color:#7d848b}
+select{background:#26292c;border:1px solid #3d4349;border-radius:3px;color:#ece7db;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.06em}
+.sample-note{background:#26292c;border:1.5px dashed #f26419;border-radius:3px;color:#d8dce0}
+.sample-note button{color:#ff8a3d}
+
+/* --- columns as riveted metal racks --- */
+.column{position:relative;background:#26292c;border:1px solid #3d4349;border-radius:4px;
+  padding:30px 14px 16px;box-shadow:0 12px 26px rgba(0,0,0,.38)}
+.column::before{content:"";position:absolute;top:9px;left:14px;right:14px;height:8px;
+  background-image:radial-gradient(circle at 4px 4px,#6a727a 2.6px,#101214 3.2px,transparent 3.8px);
+  background-size:28px 8px;background-repeat:repeat-x}
+.col-todo,.col-doing,.col-done{background:#26292c}
+.col-todo{border-top:6px solid #ffb020}
+.col-doing{border-top:6px solid #f26419}
+.col-done{border-top:6px solid #7d8c5c}
+.column.drag-over{border-color:#f26419;box-shadow:0 0 0 3px rgba(242,100,25,.4);transform:none}
+.col-dot{border-radius:1px}
+.col-head h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:25px}
+.col-count{background:#f26419;color:#201304;border-radius:2px;font-family:var(--cond);font-size:14px}
+.col-add{border-radius:3px;border:1.5px solid #4a5056;background:#1c1e20;color:#f26419;font-weight:800}
+.col-add:hover{transform:none;background:#f26419;color:#201304}
+.col-sub{color:#9aa0a6;font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12px;margin-left:20px}
+
+/* --- work-order cards: punched hole, margin rule, tear edge --- */
+.task{position:relative;background-color:#f2ede3;color:#23211d;
+  background-image:linear-gradient(to right,transparent 27px,rgba(35,33,29,.16) 27px,rgba(35,33,29,.16) 28px,transparent 28px);
+  border:1px solid #d8d0bd;border-left:1px solid #d8d0bd;border-top:6px solid #8a8f7a;
+  border-radius:2px;padding:15px 14px 17px 38px;box-shadow:0 7px 16px rgba(0,0,0,.4);
+  animation:none;transition:transform .25s var(--ease),box-shadow .25s}
+.task::before{content:"";position:absolute;left:9px;top:15px;width:11px;height:11px;border-radius:50%;
+  background:#26292c;box-shadow:inset 0 1px 3px rgba(0,0,0,.8),0 0 0 2px #ddd4bf}
+.task::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background-image:radial-gradient(circle at 7px 7px,#26292c 4px,transparent 4.6px);
+  background-size:15px 6px;background-repeat:repeat-x}
+.task:hover{transform:translateX(3px);box-shadow:0 10px 22px rgba(0,0,0,.48)}
+.task.dragging{opacity:.45;transform:rotate(1deg)}
+.task.p-high{border-left-color:#d8d0bd;border-top-color:#c0392b}
+.task.p-medium{border-left-color:#d8d0bd;border-top-color:#f26419}
+.task.p-low{border-left-color:#d8d0bd;border-top-color:#7d8c5c}
+.task h3{font-family:var(--cond);font-weight:700;letter-spacing:.02em;font-size:18px}
+.col-done .task h3{color:#5c6650;text-decoration-color:#7d8c5c}
+.task-notes{color:#6b6455}
+.badge{border-radius:2px;background:#e7dfcc;color:#5d5340;font-family:var(--cond);
+  text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+.badge.b-high{background:#f6d9d2;color:#a52a1c}
+.badge.b-medium{background:#ffe0c7;color:#9a3d00}
+.badge.b-low{background:#e0e6cf;color:#4c5a33}
+.badge.b-due{background:#ffedbe;color:#7a5200}
+.badge.b-overdue{background:#c0392b;color:#fff}
+.badge.b-today{background:#f26419;color:#201304}
+.task-actions{border-top:1.5px dashed #c9bfa6}
+.mini{border-radius:2px;border:1.5px solid #c9bfa6;background:transparent;color:#3a362e;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.07em;font-size:13px}
+.mini:hover{background:#23211d;color:#f2ede3;transform:none}
+.mini:disabled{background:transparent;color:#3a362e}
+.empty{border:2px dashed #4a5056;border-radius:3px;color:#9aa0a6}
+.empty b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;color:#ece7db;font-size:19px}
+
+/* --- how-it-works plates, footer, fab --- */
+.how article{position:relative;background:#26292c;border:1px solid #3d4349;border-radius:4px;
+  padding:32px 20px 20px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.how article::before{content:"";position:absolute;top:10px;left:16px;right:16px;height:8px;
+  background-image:radial-gradient(circle at 4px 4px,#6a727a 2.6px,#101214 3.2px,transparent 3.8px);
+  background-size:28px 8px;background-repeat:repeat-x}
+.how article:hover{transform:translateY(-3px)}
+.how span{font-family:var(--cond);font-style:normal;font-weight:800;color:#f26419;letter-spacing:.18em}
+.how h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:.07em;font-size:20px}
+.how p{color:#a7adb3}
+footer{color:#8b9299}
+kbd{background:#26292c;border:1px solid #3d4349;border-bottom-width:3px;border-radius:2px;color:#ece7db}
+.fab{border-radius:4px;background:#f26419;color:#201304;font-weight:800;
+  box-shadow:0 6px 0 #9a3d00,0 16px 30px rgba(0,0,0,.45)}
+.fab:hover{transform:translateY(-2px)}
+.fab:active{transform:translateY(2px)}
+
+/* --- sheet as a fresh work order --- */
+.overlay{background:rgba(8,9,10,.76);backdrop-filter:none}
+.sheet{background:#f2ede3;color:#23211d;border-radius:4px 4px 0 0;border-top:8px solid #f26419}
+@media(min-width:640px){.sheet{border-radius:4px}}
+.sheet-head h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.icon-btn{border-radius:3px;border:1.5px solid #cfc6ae;background:#fff;color:#23211d}
+.icon-btn:hover{transform:none;background:#23211d;color:#f2ede3}
+.field>span{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.field input,.field textarea,.field select{border:1.5px solid #cfc6ae;border-radius:3px;background:#fff;color:#23211d}
+.field select{text-transform:none;letter-spacing:0;font-family:inherit}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#f26419;box-shadow:0 0 0 3px rgba(242,100,25,.25)}
+.toast{background:#111315;color:#ece7db;border:2px solid #f26419;border-radius:3px;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.07em}
+.confetti i{border-radius:0}
+
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .progress-card{grid-column:span 2}
+  .task{padding-left:36px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
